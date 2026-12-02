@@ -1,12 +1,23 @@
 #pragma once
 #include "image.hpp"
 
-Pixel invert(const Pixel& pixel);
+enum class Filter
+{
+    Invert,
+    Blur,
+    Gray,
+    Sobel
+};
 
-Image invert_image(const Image& src);
+Pixel invert(const Pixel &pixel);
 
-void invert_rows(const Image& src, Image& dst, int begin_row, int end_row);
+Image invert_image(const Image &src);
 
-Pixel blur_pixel(const Image& src, int x, int y, int radius);
+void invert_rows(const Image &src, Image &dst, int begin_row, int end_row);
 
-void blur_rows(const Image& src, Image& dst, int begin_row, int end_row, int radius);
+Pixel blur_pixel(const Image &src, int x, int y, int radius);
+
+void blur_rows(const Image &src, Image &dst, int begin_row, int end_row, int radius);
+
+void apply_rows(const Image &src, Image &dst, int begin_row, int end_row,
+                Filter filter, int radius);
