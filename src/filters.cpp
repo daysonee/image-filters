@@ -31,12 +31,12 @@ void invert_rows(const Image &src, Image &dst, int begin_row, int end_row)
     }
 }
 
-Pixel blur_pixel(const Image &src, int x, int y)
+Pixel blur_pixel(const Image &src, int x, int y, int radius)
 {
     int sr = 0, sg = 0, sb = 0;
-    for (int dx = -1; dx < 2; ++dx)
+    for (int dx = -abs(radius); dx <= abs(radius); ++dx)
     {
-        for (int dy = -1; dy < 2; ++dy)
+        for (int dy = -abs(radius); dy <= abs(radius); ++dy)
         {
             int cx = std::clamp(x + dx, 0, src.get_width() - 1);
             int cy = std::clamp(y + dy, 0, src.get_height() - 1);
@@ -47,17 +47,18 @@ Pixel blur_pixel(const Image &src, int x, int y)
             sb += p.b;
         }
     }
-    return Pixel(sr / 9, sg / 9, sb / 9);
+    int square = (abs(radius)*2 + 1)*(abs(radius)*2+1);
+    return Pixel(sr / square, sg / square, sb / square);
 }
 
-void blur_rows(const Image &src, Image &dst, int begin_row, int end_row)
+void blur_rows(const Image &src, Image &dst, int begin_row, int end_row, int radius)
 {
     for (int y = begin_row; y < end_row; ++y)
     {
         for (int x = 0; x < src.get_width(); ++x)
         {
             int address = y * src.get_width() + x;
-            Pixel blured = blur_pixel(src, x, y);
+            Pixel blured = blur_pixel(src, x, y, radius);
             dst.change_pixel(blured, address);
         }
     }

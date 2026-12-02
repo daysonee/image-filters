@@ -1,11 +1,29 @@
-#include <iostream>
 #include "filters.hpp"
+#include "image_io.hpp"
 
-int main()
+#include <exception>
+#include <iostream>
+#include <string>
+
+int main(int argc, char* argv[])
 {
-    Pixel p = Pixel(10, 100, 240);
-    std::cout << static_cast<int>(p.r) << " " << static_cast<int>(p.g) << " " << static_cast<int>(p.b) << "\n";
-    Pixel p1 = invert(p);
-    std::cout << static_cast<int>(p1.r) << " " << static_cast<int>(p1.g) << " " << static_cast<int>(p1.b) << "\n";
-}
+    if (argc != 4){
+        throw std::runtime_error("Wrong syntax. Example: ./build/image-filters input.jpg output.png blur");
+    }
 
+    std::string input_path = argv[1];
+    std::string output_path = argv[2];
+    std::string filter = argv[3];
+
+    Image image = load_image(input_path);
+    Image result = image;
+    if (filter == "blur"){
+        blur_rows(image, result, 0, image.get_height());
+    } else if(filter == "invert"){
+        invert_rows(image, result, 0, image.get_height());
+    }
+    save_png(result, output_path);
+
+
+
+}
